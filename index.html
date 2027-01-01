@@ -495,16 +495,12 @@
       </div>
       <div class="card">
         <div class="info-note">
-          Catatan: Asisten AI ini hanya untuk refleksi dan edukasi, bukan pengganti tenaga profesional atau orang dewasa tepercaya.
+          Kamu sedang mengobrol dengan AI, bukan psikolog. Pesanmu dikirim ke layanan AI untuk dijawab, jadi jangan tulis nama lengkap, alamat, atau data pribadi lain.
         </div>
         <div id="chatLog" class="chat-log">
           <div class="bubble bot">Halo! Saya Menthal Health Form. Ada perasaan atau topik kesehatan mental yang ingin kamu refleksikan hari ini?</div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-  <button type="button" class="btn btn-outline btn-sm quick">Aku merasa cemas</button>
-  <button type="button" class="btn btn-outline btn-sm quick">Aku lagi stres</button>
-  <button type="button" class="btn btn-outline btn-sm quick">Aku merasa sedih</button>
-</div>
+   
         <form id="chatForm" class="chat-form">
           <input type="text" id="chatInput" placeholder="Tulis pesanmu di sini..." autocomplete="off">
           <button type="submit" class="btn btn-primary">Kirim</button>
@@ -693,42 +689,7 @@
       log.scrollTop = log.scrollHeight;
     }
 
-  let crisisMode = false;
-const CRISIS = /bunuh ?diri|bundir|suicide|self[- ]?harm|(menyakiti|nyakitin|melukai|lukai) diri|(ingin|pengen|pengin|mau) mati\b|(akhiri|mengakhiri) hidup|(capek|cape|lelah|bosan) hidup|(gak|ga|nggak|tidak) (mau|ingin|pengen) hidup/;
 
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
-
-function replyBot(raw) {
-  const t = raw.toLowerCase();
-
-  if (CRISIS.test(t)) {
-    crisisMode = true;
-    openBox("helpBox");
-    return "Aku ikut prihatin kamu sedang merasa seberat ini. Keselamatanmu penting. Hubungi 119 ext. 8 atau 112 sekarang, dan minta orang yang kamu percaya menemanimu. Apakah saat ini kamu aman?";
-  }
-  if (crisisMode) {
-    return "Tolong jangan sendirian dulu. Siapa orang di dekatmu yang bisa kamu hubungi sekarang? Kamu juga bisa menelepon 119 ext. 8, atau 112 jika keadaan darurat.";
-  }
-  if (/cemas|panik|takut|khawatir|overthinking|anxious/.test(t)) {
-    return pick([
-      "Rasa cemas bisa terasa berat. Apa yang paling sering memicunya?",
-      "Kedengarannya ada yang membuatmu khawatir. Mau ceritakan kapan mulai terasa?"
-    ]);
-  }
-  if (/sedih|lelah|capek|stres|kesepian|kecewa/.test(t)) {
-    return pick([
-      "Terima kasih sudah bercerita. Apa yang paling membebanimu akhir-akhir ini?",
-      "Itu terdengar tidak mudah. Sejak kapan kamu merasakannya?"
-    ]);
-  }
-  if (/^(halo|hai|hi|pagi|siang|sore|malam)\b/.test(t)) {
-    return "Halo! Bagaimana perasaanmu hari ini?";
-  }
-  return pick([
-    "Boleh ceritakan lebih lanjut?",
-    "Apa yang kamu rasakan saat hal itu terjadi?"
-  ]);
-}
 
     function saveMood() {
       const note = document.getElementById("moodNote").value.trim();
@@ -823,13 +784,7 @@ function replyBot(raw) {
         btn.addEventListener("click", () => openBox(btn.getAttribute("data-open")));
       });
 
-      document.querySelectorAll(".quick").forEach((b) => {
-        b.addEventListener("click", () => {
-          document.getElementById("chatInput").value = b.textContent;
-          document.getElementById("chatForm").requestSubmit();
-        });
-      });
-
+   
       document.querySelectorAll("[data-close]").forEach((btn) => {
         btn.addEventListener("click", () => closeBox(btn.getAttribute("data-close")));
       });
@@ -842,18 +797,7 @@ function replyBot(raw) {
         });
       });
 
-      const chatForm = document.getElementById("chatForm");
-      if (chatForm) {
-        chatForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const input = document.getElementById("chatInput");
-          const text = input.value.trim();
-          if (!text) return;
-          addBubble(text, "user");
-          input.value = "";
-          setTimeout(() => addBubble(replyBot(text), "bot"), 250);
-        });
-      }
+  
 
       document.getElementById("saveMoodBtn").addEventListener("click", saveMood);
       document.getElementById("resetMoodBtn").addEventListener("click", resetMoods);
@@ -866,5 +810,6 @@ function replyBot(raw) {
       showMoods();
     });
   </script>
+  <script src="chat.js"></script>
 </body>
 </html>
