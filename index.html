@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menthal Health Form — Refleksi &amp; Edukasi</title>
+  <style>
+    :root {
+      --bg: #eef4f1;
+      --card: rgba(255, 255, 255, 0.94);
+      --primary: #4e7a6d;
+      --primary-dark: #385b51;
+      --primary-soft: #e3eee9;
+      --text: #24302c;
+      --muted: #586762;
+      --border: #d5e0dc;
+      --danger-bg: #fdf1f1;
+      --danger-border: #efc8c8;
+      --danger-text: #a84242;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #e8f1ee 0%, #f6f8f7 65%, #e6efe9 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .mountain-bg {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 220px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    header,
+    main,
+    footer,
+    .modal-bg {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 22px 16px 56px;
+      flex: 1;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(36, 48, 44, 0.04);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .hero h1 {
+      color: var(--primary-dark);
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .menu-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .menu-box:hover {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .menu-box h3 {
+      color: var(--primary-dark);
+      font-size: 1rem;
+      margin: 6px 0;
+    }
+
+    .menu-box p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .info-note {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .chat-log {
+      height: 320px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafcfb;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bubble {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      white-space: pre-wrap;
+    }
+
+    .bubble.bot {
+      align-self: flex-start;
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #ffffff;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .mood-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .mood-chip {
+      flex: 1;
+      min-width: 72px;
+      padding: 10px 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .mood-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .mood-chip span {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 2px;
+    }
+
+    .log-list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafcfb;
+      font-size: 0.88rem;
+    }
+
+    .breath-area {
+      text-align: center;
+    }
+
+    .breath-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      margin: 16px auto;
+      border: 4px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 3.8s ease-in-out;
+    }
+
+    .breath-ring.big {
+      transform: scale(1.18);
+    }
+
+    .topic {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #fafcfb;
+    }
+
+    .topic h3 {
+      color: var(--primary-dark);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .topic strong {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .topic ul {
+      padding-left: 18px;
+      font-size: 0.9rem;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 25, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
+
+    .modal-bg.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      max-width: 500px;
+      width: 100%;
+      border-radius: var(--radius);
+      padding: 22px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h2 {
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p,
+    .modal-box li {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-box ul {
+      padding-left: 18px;
+      margin-bottom: 12px;
+    }
+
+    .alert-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+      margin: 10px 0 14px;
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <svg class="mountain-bg" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#c6dbd2" d="M0,150 L240,75 L480,155 L760,55 L1050,145 L1280,85 L1440,130 L1440,240 L0,240 Z"></path>
+    <path fill="#b2cec2" d="M0,185 L310,105 L620,175 L920,95 L1220,165 L1440,120 L1440,240 L0,240 Z"></path>
+  </svg>
+
+  <header>
+    <button type="button" class="brand" data-go="home">Menthal Health Form</button>
+    <div class="header-btns">
+      <button type="button" class="btn btn-outline btn-sm" data-open="disclaimerBox">Disclaimer</button>
+      <button type="button" class="btn btn-danger btn-sm" data-open="helpBox">Bantuan Segera</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="page-home" class="page active">
+      <div class="card hero">
+        <h1>Menthal Health Form</h1>
+        <p>
+          Ruang refleksi diri, edukasi kesehatan mental, dan latihan tenang sederhana.
+          AI ini berperan sebagai teman refleksi dan edukasi, bukan pengganti psikolog, dokter, atau tenaga profesional.
+        </p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" data-go="menu">Buka Menu Utama</button>
+          <button type="button" class="btn btn-outline" data-open="disclaimerBox">Catatan Penting</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-menu" class="page">
+      <div class="top-bar">
+        <h2>Menu Utama</h2>
+        <button type="button" class="btn btn-outline btn-sm" data-go="home">Kembali ke Beranda</button>
+      </div>
+      <div class="menu-grid">
+        <button type="button" class="menu-box" data-go="chat">
+          <div>💬</div>
+          <h3>1. Chat Bot AI</h3>
+          <p>Ngobrol refleksi dan edukasi seputar perasaan, stres, serta kebiasaan harian.</p>
+        </button>
+        <button type="button" class="menu-box" data-go="checkin">
+          <div>🌱</div>
+          <h3>2. Check-in &amp; Latihan Napas</h3>
+          <p>Catat suasana hati harian di perangkatmu dan coba latihan napas 4-4-4-4.</p>
+        </button>
+        <button type="button" class="menu-box" data-go="library">
+          <div>📚</div>
+          <h3>3. Perpustakaan</h3>
+          <p>Baca 5 topik gejala kesehatan mental beserta cara pencegahan atau penanganan awalnya.</p>
+        </button>
+      </div>
+    </section>
+
+    <section id="page-chat" class="page">
+      <div class="top-bar">
+        <h2>1. Chat Bot AI</h2>
+        <button type="button" class="btn btn-outline btn-sm" data-go="menu">Kembali ke Menu</button>
+      </div>
+      <div class="card">
+        <div class="info-note">
+          Catatan: Asisten AI ini hanya untuk refleksi dan edukasi, bukan pengganti tenaga profesional atau orang dewasa tepercaya.
+        </div>
+        <div id="chatLog" class="chat-log">
+          <div class="bubble bot">Halo! Saya Menthal Health Form. Ada perasaan atau topik kesehatan mental yang ingin kamu refleksikan hari ini?</div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input type="text" id="chatInput" placeholder="Tulis pesanmu di sini..." autocomplete="off">
+          <button type="submit" class="btn btn-primary">Kirim</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="page-checkin" class="page">
+      <div class="top-bar">
+        <h2>2. Check-in &amp; Latihan Napas</h2>
+        <button type="button" class="btn btn-outline btn-sm" data-go="menu">Kembali ke Menu</button>
+      </div>
+
+      <div class="card">
+        <h3>Check-in Suasana Hati</h3>
+        <div class="mood-list">
+          <button type="button" class="mood-chip" data-mood="😌 Tenang"><span>😌</span>Tenang</button>
+          <button type="button" class="mood-chip" data-mood="🙂 Senang"><span>🙂</span>Senang</button>
+          <button type="button" class="mood-chip" data-mood="😔 Lelah"><span>😔</span>Lelah</button>
+          <button type="button" class="mood-chip" data-mood="😟 Cemas"><span>😟</span>Cemas</button>
+          <button type="button" class="mood-chip" data-mood="😣 Stres"><span>😣</span>Stres</button>
+        </div>
+        <textarea id="moodNote" rows="2" placeholder="Catatan singkat (tersimpan lokal di browser perangkat ini saja)..."></textarea>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button type="button" id="saveMoodBtn" class="btn btn-primary btn-sm">Simpan</button>
+          <button type="button" id="resetMoodBtn" class="btn btn-outline btn-sm">Hapus Riwayat</button>
+        </div>
+        <ul id="moodHistory" class="log-list"></ul>
+      </div>
+
+      <div class="card breath-area">
+        <h3>Box Breathing (4-4-4-4)</h3>
+        <p style="color:var(--muted); font-size:0.88rem;">Tarik napas 4 detik, tahan 4 detik, hembuskan 4 detik, tahan 4 detik.</p>
+        <div id="breathRing" class="breath-ring">Siap</div>
+        <p id="breathText" style="font-weight:600; color:var(--primary-dark); margin-bottom:10px;">Tekan mulai untuk latihan</p>
+        <button type="button" id="breathBtn" class="btn btn-primary">Mulai</button>
+      </div>
+    </section>
+
+    <section id="page-library" class="page">
+      <div class="top-bar">
+        <h2>3. Perpustakaan</h2>
+        <button type="button" class="btn btn-outline btn-sm" data-go="menu">Kembali ke Menu</button>
+      </div>
+      <div class="card">
+        <div class="topic">
+          <h3>1. Gejala Emosi &amp; Suasana Hati</h3>
+          <strong>Gejala Umum</strong>
+          <ul>
+            <li>Sedih berkepanjangan &amp; kehilangan minat (<em>anhedonia</em>).</li>
+            <li>Cemas berlebihan, serangan panik, atau perubahan suasana hati ekstrem.</li>
+            <li>Mudah tersinggung atau merasa tidak berharga terus-menerus.</li>
+          </ul>
+          <strong>Pencegahan &amp; Penanganan Awal</strong>
+          <ul>
+            <li>Catat pemicu emosi lewat check-in harian dan latihan napas 4-4-4-4.</li>
+            <li>Ceritakan perasaan ke orang dewasa tepercaya atau tenaga profesional.</li>
+          </ul>
+        </div>
+
+        <div class="topic">
+          <h3>2. Gejala Kognitif &amp; Persepsi</h3>
+          <strong>Gejala Umum</strong>
+          <ul>
+            <li>Sulit fokus, mudah lupa, dan ragu mengambil keputusan (mis. saat stres/<em>burnout</em>).</li>
+            <li>Pikiran berulang/intrusif &amp; dorongan kompulsi.</li>
+            <li>Gangguan menilai realita seperti halusinasi atau delusi.</li>
+          </ul>
+          <strong>Pencegahan &amp; Penanganan Awal</strong>
+          <ul>
+            <li>Bagi tugas menjadi langkah kecil dan beri jeda istirahat berkala.</li>
+            <li>Evaluasi ke dokter atau psikiater jika muncul gangguan persepsi realita.</li>
+          </ul>
+        </div>
+
+        <div class="topic">
+          <h3>3. Gejala Perilaku &amp; Sosial</h3>
+          <strong>Gejala Umum</strong>
+          <ul>
+            <li>Menarik diri dari lingkungan atau mengabaikan kebersihan diri.</li>
+            <li>Perubahan pola tidur dan nafsu makan.</li>
+            <li>Perilaku berisiko atau dorongan menyakiti diri sendiri.</li>
+          </ul>
+          <strong>Pencegahan &amp; Penanganan Awal</strong>
+          <ul>
+            <li>Jaga jam tidur dan makan teratur serta tetap terhubung dengan orang tepercaya.</li>
+            <li>Jika muncul dorongan menyakiti diri, segera hubungi orang dewasa tepercaya atau layanan bantuan.</li>
+          </ul>
+        </div>
+
+        <div class="topic">
+          <h3>4. Gejala Fisik &amp; Psikosomatis</h3>
+          <strong>Gejala Umum</strong>
+          <ul>
+            <li>Mudah lelah, nyeri otot, jantung berdebar, atau sesak napas tanpa penyebab medis jelas.</li>
+            <li>Gerakan atau ucapan berulang di luar kendali (<em>tic</em>).</li>
+          </ul>
+          <strong>Pencegahan &amp; Penanganan Awal</strong>
+          <ul>
+            <li>Periksakan diri ke dokter umum dan kurangi kafein atau waktu layar berlebih.</li>
+            <li>Lakukan peregangan atau jalan santai ringan.</li>
+          </ul>
+        </div>
+
+        <div class="topic">
+          <h3>5. Kondisi Spesifik &amp; Kelompok Usia</h3>
+          <strong>Topik Umum</strong>
+          <ul>
+            <li>Kondisi spesifik seperti PTSD, gangguan makan, gangguan kepribadian, atau ADHD.</li>
+            <li>Tanda internal (cemas, sedih) maupun eksternal (bolos, melanggar aturan) pada remaja.</li>
+          </ul>
+          <strong>Pencegahan &amp; Penanganan Awal</strong>
+          <ul>
+            <li>Bangun komunikasi terbuka tanpa menghakimi dan konsultasikan ke tenaga profesional.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="disclaimerBox" class="modal-bg">
+    <div class="modal-box">
+      <h2>Catatan Penting Sebelum Memulai</h2>
+      <p>
+        <strong>Menthal Health Form</strong> adalah asisten AI untuk refleksi, diskusi ringan, dan edukasi seputar kesehatan mental.
+      </p>
+      <p>
+        Asisten ini <strong>bukan psikolog, psikiater, dokter, maupun tenaga profesional</strong>, sehingga tidak menggantikan diagnosis atau terapi klinis.
+      </p>
+      <div class="alert-box">
+        Jika kamu mengalami tekanan berat, krisis emosional, atau dorongan menyakiti diri sendiri, segera hubungi tenaga profesional atau <strong>orang dewasa tepercaya</strong> (orang tua, wali, atau guru BK).
+      </div>
+      <div style="text-align:right;">
+        <button type="button" class="btn btn-primary" data-close="disclaimerBox">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="helpBox" class="modal-bg">
+    <div class="modal-box">
+      <h2>Kontak Bantuan &amp; Orang Dewasa Tepercaya</h2>
+      <ul>
+        <li><strong>Layanan Darurat:</strong> <code>112</code> atau <code>119</code>.</li>
+        <li><strong>Puskesmas / RSUD:</strong> Poli Jiwa atau layanan psikolog klinis terdekat.</li>
+        <li><strong>Sekolah / Kampus:</strong> Guru Bimbingan Konseling (BK) atau layanan konseling.</li>
+        <li><strong>Orang Dewasa Tepercaya:</strong> Orang tua, wali, atau pendamping tepercaya di sekitarmu.</li>
+      </ul>
+      <div style="text-align:right;">
+        <button type="button" class="btn btn-primary" data-close="helpBox">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Menthal Health Form — Media Refleksi &amp; Edukasi (Bukan Pengganti Tenaga Profesional)
+  </footer>
+
+  <script>
+    let chosenMood = "";
+    let breathInterval = null;
+
+    function goPage(name) {
+      document.querySelectorAll(".page").forEach((el) => el.classList.remove("active"));
+      const page = document.getElementById("page-" + name);
+      if (page) page.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openBox(id) {
+      const box = document.getElementById(id);
+      if (box) box.classList.add("show");
+    }
+
+    function closeBox(id) {
+      const box = document.getElementById(id);
+      if (box) box.classList.remove("show");
+    }
+
+    function addBubble(text, who) {
+      const log = document.getElementById("chatLog");
+      const item = document.createElement("div");
+      item.className = "bubble " + who;
+      item.textContent = text;
+      log.appendChild(item);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function replyBot(raw) {
+      const t = raw.toLowerCase();
+      if (t.includes("bunuh diri") || t.includes("menyakiti diri") || t.includes("self harm") || t.includes("self-harm")) {
+        openBox("helpBox");
+        return "Jika ada dorongan menyakiti diri atau pikiran bunuh diri, tolong segera hubungi orang dewasa tepercaya (orang tua, wali, atau guru BK) atau layanan darurat 112 / 119. Kamu tidak perlu menghadapinya sendirian.";
+      }
+      if (t.includes("cemas") || t.includes("panik") || t.includes("takut")) {
+        return "Rasa cemas bisa terasa berat. Kamu bisa mencoba latihan Box Breathing 4-4-4-4 di menu Check-in & Latihan Napas, lalu ceritakan hal apa yang paling memicu rasa cemas itu.";
+      }
+      if (t.includes("sedih") || t.includes("lelah") || t.includes("capek") || t.includes("stres")) {
+        return "Terima kasih sudah bercerita. Beri jeda istirahat sejenak, catat perasaanmu di Check-in, atau bicarakan dengan orang dewasa tepercaya jika beban terasa menumpuk.";
+      }
+      return "Terima kasih sudah berbagi. Sebagai teman refleksi AI, saya bisa membantu mengurai pikiran atau mengarahkan ke topik di Perpustakaan. Untuk evaluasi atau penanganan klinis, silakan hubungi psikolog, dokter, atau orang dewasa tepercaya.";
+    }
+
+    function saveMood() {
+      const note = document.getElementById("moodNote").value.trim();
+      if (!chosenMood && !note) return;
+      const items = JSON.parse(localStorage.getItem("mhf_mood_logs") || "[]");
+      items.unshift({
+        time: new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" }),
+        mood: chosenMood || "Catatan",
+        note
+      });
+      localStorage.setItem("mhf_mood_logs", JSON.stringify(items));
+      document.getElementById("moodNote").value = "";
+      chosenMood = "";
+      document.querySelectorAll(".mood-chip").forEach((b) => b.classList.remove("active"));
+      showMoods();
+    }
+
+    function escapeText(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function showMoods() {
+      const list = document.getElementById("moodHistory");
+      const items = JSON.parse(localStorage.getItem("mhf_mood_logs") || "[]");
+      list.innerHTML = "";
+      if (!items.length) {
+        list.innerHTML = "<li class='log-item' style='color:var(--muted);'>Belum ada catatan tersimpan di perangkat ini.</li>";
+        return;
+      }
+      items.slice(0, 6).forEach((row) => {
+        const li = document.createElement("li");
+        li.className = "log-item";
+        const noteHtml = row.note ? "<div style='margin-top:4px;'>" + escapeText(row.note) + "</div>" : "";
+        li.innerHTML = "<strong>" + escapeText(row.mood) + "</strong> <span style='color:var(--muted);font-size:0.8rem;'>• " + escapeText(row.time) + "</span>" + noteHtml;
+        list.appendChild(li);
+      });
+    }
+
+    function resetMoods() {
+      localStorage.removeItem("mhf_mood_logs");
+      showMoods();
+    }
+
+    function toggleBreath() {
+      const btn = document.getElementById("breathBtn");
+      const ring = document.getElementById("breathRing");
+      const text = document.getElementById("breathText");
+
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        btn.textContent = "Mulai";
+        ring.textContent = "Siap";
+        ring.classList.remove("big");
+        text.textContent = "Tekan mulai untuk latihan";
+        return;
+      }
+
+      const phases = [
+        { short: "Tarik", desc: "Tarik napas perlahan (4 detik)...", big: true },
+        { short: "Tahan", desc: "Tahan napas (4 detik)...", big: true },
+        { short: "Hembus", desc: "Hembuskan napas perlahan (4 detik)...", big: false },
+        { short: "Tahan", desc: "Jeda sejenak (4 detik)...", big: false }
+      ];
+      let idx = 0;
+      btn.textContent = "Berhenti";
+
+      const tick = () => {
+        const p = phases[idx];
+        ring.textContent = p.short;
+        text.textContent = p.desc;
+        ring.classList.toggle("big", p.big);
+        idx = (idx + 1) % phases.length;
+      };
+
+      tick();
+      breathInterval = setInterval(tick, 4000);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-go]").forEach((btn) => {
+        btn.addEventListener("click", () => goPage(btn.getAttribute("data-go")));
+      });
+
+      document.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => openBox(btn.getAttribute("data-open")));
+      });
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => closeBox(btn.getAttribute("data-close")));
+      });
+
+      document.querySelectorAll(".mood-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chosenMood = chip.getAttribute("data-mood") || "";
+          document.querySelectorAll(".mood-chip").forEach((b) => b.classList.remove("active"));
+          chip.classList.add("active");
+        });
+      });
+
+      const chatForm = document.getElementById("chatForm");
+      if (chatForm) {
+        chatForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = document.getElementById("chatInput");
+          const text = input.value.trim();
+          if (!text) return;
+          addBubble(text, "user");
+          input.value = "";
+          setTimeout(() => addBubble(replyBot(text), "bot"), 250);
+        });
+      }
+
+      document.getElementById("saveMoodBtn").addEventListener("click", saveMood);
+      document.getElementById("resetMoodBtn").addEventListener("click", resetMoods);
+      document.getElementById("breathBtn").addEventListener("click", toggleBreath);
+
+      if (!sessionStorage.getItem("mhf_seen_notice")) {
+        openBox("disclaimerBox");
+        sessionStorage.setItem("mhf_seen_notice", "1");
+      }
+      showMoods();
+    });
+  </script>
+</body>
+</html>
